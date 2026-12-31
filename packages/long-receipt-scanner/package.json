@@ -1,8 +1,17 @@
 {
   "name": "long-receipt-scanner",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lightweight client-side long receipt scanner & vertical image stitcher for React, Next.js, and browsers — headless UI, zero OpenCV bloat, bypasses iOS Safari canvas height limits.",
   "author": "anousack97",
+  "homepage": "https://github.com/Anousack789/long-receipt-scanner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anousack789/long-receipt-scanner.git",
+    "directory": "packages/long-receipt-scanner"
+  },
+  "bugs": {
+    "url": "https://github.com/Anousack789/long-receipt-scanner/issues"
+  },
   "keywords": [
     "receipt-scanner",
     "long-receipt",

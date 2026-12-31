@@ -1,5 +1,11 @@
 # long-receipt-scanner
 
+[![npm version](https://img.shields.io/npm/v/long-receipt-scanner.svg)](https://www.npmjs.com/package/long-receipt-scanner)
+[![npm downloads](https://img.shields.io/npm/dm/long-receipt-scanner.svg)](https://www.npmjs.com/package/long-receipt-scanner)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/long-receipt-scanner)](https://bundlephobia.com/package/long-receipt-scanner)
+[![GitHub stars](https://img.shields.io/github/stars/Anousack789/long-receipt-scanner?style=social)](https://github.com/Anousack789/long-receipt-scanner)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Anousack789/long-receipt-scanner/blob/main/packages/long-receipt-scanner/package.json)
+
 A lightweight, **client-side** TypeScript library & headless React/Next.js SDK for scanning **very long thermal receipts** from a **live mobile camera** or a **panning video** and returning a single crisp **PNG** or **JPEG** image.
 
 - **Zero heavy WASM/OpenCV bloat** (~29 KB ESM core) — pure TypeScript vertical strip matching (NCC) with horizontal hand-jitter compensation and seam feathering.

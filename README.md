@@ -1,5 +1,9 @@
 # Long Receipt Scanner Monorepo
 
+[![npm version](https://img.shields.io/npm/v/long-receipt-scanner.svg)](https://www.npmjs.com/package/long-receipt-scanner)
+[![npm downloads](https://img.shields.io/npm/dm/long-receipt-scanner.svg)](https://www.npmjs.com/package/long-receipt-scanner)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Anousack789/long-receipt-scanner)
+
 Monorepo containing the reusable **`long-receipt-scanner`** package (client-side long receipt stitching for React / Next.js / browsers) and a **Next.js App Router** demo application for testing all scanning modes.
 
 ## Workspace Structure
