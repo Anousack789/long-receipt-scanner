@@ -6,6 +6,7 @@
     "build": "pnpm --filter long-receipt-scanner build && pnpm --filter demo build",
     "test": "pnpm --filter long-receipt-scanner test",
     "typecheck": "pnpm --filter long-receipt-scanner typecheck && pnpm --filter demo typecheck",
-    "dev": "pnpm --filter demo dev"
+    "dev": "pnpm --filter demo dev",
+    "dev:mobile": "node scripts/dev-mobile.mjs"
   }
 }
