@@ -1,6 +1,6 @@
 {
   "name": "long-receipt-scanner",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "High-accuracy long receipt scanner & vertical image stitcher for React, Next.js, and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",
