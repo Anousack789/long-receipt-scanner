@@ -7,6 +7,8 @@
     "test": "pnpm --filter long-receipt-scanner test",
     "typecheck": "pnpm --filter long-receipt-scanner typecheck && pnpm --filter demo typecheck",
     "dev": "pnpm --filter demo dev",
-    "dev:mobile": "node scripts/dev-mobile.mjs"
+    "dev:mobile": "node scripts/dev-mobile.mjs",
+    "publish:dry-run": "pnpm --filter long-receipt-scanner publish --access public --dry-run --no-git-checks",
+    "publish:npm": "pnpm --filter long-receipt-scanner publish --access public"
   }
 }

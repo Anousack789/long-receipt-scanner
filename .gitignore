@@ -3,5 +3,6 @@ node_modules
 dist
 coverage
 certificates
+*.tsbuildinfo
 .DS_Store
 *.log

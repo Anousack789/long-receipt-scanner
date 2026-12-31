@@ -25,7 +25,10 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "pnpm test && pnpm typecheck && pnpm build",
+    "publish:npm": "pnpm publish --access public",
+    "pack:tgz": "pnpm pack"
   },
   "dependencies": {
     "fast-png": "^6.2.0",
