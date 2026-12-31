@@ -232,4 +232,36 @@ describe("ReceiptStitcher & stitchFrames", () => {
     expect(result.dataUrl.startsWith("data:image/png;base64,")).toBe(true);
     expect(result.blob.size).toBeGreaterThan(1000);
   });
+
+  it("accurately stitches large downward steps (55% of frame height / 45% overlap) with jitter", async () => {
+    const receiptWidth = 800;
+    const receiptHeight = 2947;
+    const frameHeight = 544;
+    const step = Math.round(frameHeight * 0.55); // 299px = 45% overlap
+    const jitters = [0, 10, -8, 12, -10, 8, -12, 6, -6, 9, -7, 0];
+
+    const receipt = generateSyntheticReceipt(receiptWidth, receiptHeight);
+    const frames: RgbaFrame[] = [];
+    let y = 0;
+    let i = 0;
+    while (y < receiptHeight) {
+      const isLast = y + frameHeight >= receiptHeight;
+      const captureY = isLast ? receiptHeight - frameHeight : y;
+      frames.push(cropFrameWithJitter(receipt, captureY, frameHeight, jitters[i % jitters.length]));
+      if (isLast) break;
+      y += step;
+      i++;
+    }
+
+    const result = await stitchFrames(frames, {
+      outputWidth: receiptWidth,
+      format: "png",
+    });
+
+    expect(result.width).toBe(receiptWidth);
+    // Final clamped frame shifts only 11px (< minShiftPx=12), so at most 1 trailing frame is skipped
+    expect(result.frameCount).toBeGreaterThanOrEqual(frames.length - 1);
+    // Must stay within ±2% of ground truth height (no skipped mid-pan frames!)
+    expect(Math.abs(result.height - receiptHeight)).toBeLessThanOrEqual(60);
+  });
 });

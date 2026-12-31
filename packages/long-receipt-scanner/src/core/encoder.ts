@@ -5,17 +5,15 @@ import type { OutputFormat } from "../types";
 const BASE64_CHARS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-function uint8ToBase64(bytes: Uint8Array): string {
-  // Fast path in Node.js environments
-  const maybeBuffer = (globalThis as { Buffer?: { from(b: Uint8Array): { toString(enc: string): string } } }).Buffer;
-  if (maybeBuffer && typeof maybeBuffer.from === "function") {
-    return maybeBuffer.from(bytes).toString("base64");
-  }
-
-  // Portable pure-JS chunked base64 encoder (safe for very large buffers in browsers)
+/**
+ * Pure-JS chunked base64 encoder (safe for very large buffers in browsers).
+ * Exported for testing browser-path parity with Node's `Buffer.toString("base64")`.
+ */
+export function uint8ToBase64Pure(bytes: Uint8Array): string {
   const len = bytes.length;
   const parts: string[] = [];
-  const chunkSize = 0x8000;
+  // MUST be a multiple of 3 so chunk boundaries never split or duplicate a 3-byte triplet!
+  const chunkSize = 30720; // 3 * 10240
 
   for (let offset = 0; offset < len; offset += chunkSize) {
     const end = Math.min(len, offset + chunkSize);
@@ -36,6 +34,16 @@ function uint8ToBase64(bytes: Uint8Array): string {
   }
 
   return parts.join("");
+}
+
+function uint8ToBase64(bytes: Uint8Array): string {
+  // Fast path in Node.js environments
+  const maybeBuffer = (globalThis as { Buffer?: { from(b: Uint8Array): { toString(enc: string): string } } }).Buffer;
+  if (maybeBuffer && typeof maybeBuffer.from === "function") {
+    return maybeBuffer.from(bytes).toString("base64");
+  }
+
+  return uint8ToBase64Pure(bytes);
 }
 
 /**

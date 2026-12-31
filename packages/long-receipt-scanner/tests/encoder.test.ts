@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { encodeRgbaImage } from "../src/core/encoder";
+import { encodeRgbaImage, uint8ToBase64Pure } from "../src/core/encoder";
 import { enhanceReceiptRgba } from "../src/core/enhance";
 
 function createTestReceiptPatch(width: number, height: number): Uint8ClampedArray {
@@ -67,6 +67,18 @@ describe("encodeRgbaImage", () => {
     await expect(
       encodeRgbaImage(new Uint8ClampedArray(0), 0, 10, "png"),
     ).rejects.toThrow(/Invalid image dimensions/);
+  });
+
+  it("pure-JS base64 encoder matches Node Buffer across >100KB chunk boundaries", () => {
+    for (const size of [30719, 30720, 30721, 32768, 100003]) {
+      const buf = new Uint8Array(size);
+      for (let i = 0; i < size; i++) {
+        buf[i] = (i * 31 + 17) & 0xff;
+      }
+      const pure = uint8ToBase64Pure(buf);
+      const expected = Buffer.from(buf).toString("base64");
+      expect(pure).toBe(expected);
+    }
   });
 });
 

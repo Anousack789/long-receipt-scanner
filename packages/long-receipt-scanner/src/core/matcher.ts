@@ -148,7 +148,7 @@ export function matchConsecutiveFrames(
   options: MatchOptions = {},
 ): MatchResult {
   const maxShiftRatio = options.maxShiftRatio ?? 0.65;
-  const analysisWidth = options.analysisWidth ?? 160;
+  const analysisWidth = options.analysisWidth ?? 240;
   const maxDxPx = options.maxDxPx ?? Math.round(prev.width * 0.08);
 
   if (prev.width === 0 || prev.height === 0 || next.width === 0 || next.height === 0) {
@@ -168,20 +168,35 @@ export function matchConsecutiveFrames(
 
   const xMargin = Math.min(Math.floor(aW * 0.3), Math.max(maxDxScaled, Math.floor(aW * 0.05)));
   const tW = Math.max(8, aW - 2 * xMargin);
-  const tH = Math.max(12, Math.min(Math.floor(aH * 0.22), aH - 4));
+  const tH = Math.max(14, Math.min(Math.floor(aH * 0.24), aH - 4));
 
-  // Select the most textured horizontal band in the lower-middle region of `prev`
-  // so uniform white paper gaps don't break NCC matching.
-  const candidateCenters = [0.62, 0.5, 0.72, 0.38];
-  let tY = Math.max(0, Math.min(aH - tH, Math.floor(aH * 0.62 - tH / 2)));
+  // Position the template band in the LOWER portion of `prev` so large downward
+  // pans (up to `maxShiftRatio`, e.g. 65% of frame height) remain visible inside
+  // the top of `next` instead of scrolling off-frame.
+  const bottomSafeTop = Math.max(0, aH - tH - Math.max(2, Math.floor(aH * 0.04)));
+  const candidateTops = [
+    bottomSafeTop,
+    Math.max(0, bottomSafeTop - Math.floor(tH * 0.35)),
+    Math.max(0, Math.floor(aH * 0.62 - tH / 2)),
+    Math.max(0, Math.floor(aH * 0.5 - tH / 2)),
+  ];
+
+  let tY = bottomSafeTop;
   let bestVar = -1;
 
-  for (const ratio of candidateCenters) {
-    const candY = Math.max(0, Math.min(aH - tH, Math.floor(aH * ratio - tH / 2)));
-    const v = bandVariance(prevGray, xMargin, candY, tW, tH);
+  for (const candY of candidateTops) {
+    const clampedY = Math.max(0, Math.min(aH - tH, candY));
+    const v = bandVariance(prevGray, xMargin, clampedY, tW, tH);
+    // Prefer the lowest band that has clear receipt text texture (variance > 25);
+    // only fall back to higher bands if the bottom band is blank paper.
+    if (v >= 25) {
+      tY = clampedY;
+      bestVar = v;
+      break;
+    }
     if (v > bestVar) {
       bestVar = v;
-      tY = candY;
+      tY = clampedY;
     }
   }
 
